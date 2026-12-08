@@ -14,7 +14,7 @@ EFI cộng đồng cho Lenovo ThinkPad X1 Carbon Gen 9 dùng Intel Core i7-1185G
 | Firmware | Bản vá touchpad viết cho DSDT BIOS 1.78 của X1G9 |
 | Hệ điều hành mục tiêu | macOS Tahoe, Darwin 25.x |
 | SMBIOS | MacBookPro16,2 |
-| RAM, SSD, model card Wi-Fi, mã panel | Chưa xác minh cho bản công bố |
+| RAM, SSD, model card Wi-Fi, mã panel | Tạm thời |
 
 ## Những gì đã kiểm tra
 
