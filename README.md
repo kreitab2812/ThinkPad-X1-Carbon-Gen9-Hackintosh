@@ -1,5 +1,7 @@
 # ThinkPad X1 Carbon Gen 9 · macOS Tahoe · OpenCore
 
+Tiếng Việt · [English](README_en.md)
+
 EFI cộng đồng cho Lenovo ThinkPad X1 Carbon Gen 9 dùng Intel Core i7-1185G7. Cấu hình mặc định dùng trackpad Synaptics qua I²C HID, bộ lọc VoodooInput từ ThinkPad T14 và OpenCanopy GoldenGate. Repo cung cấp thư mục EFI để thử qua USB. Người dùng cần điền định danh SMBIOS riêng trước khi boot.
 
 ## Máy tham chiếu

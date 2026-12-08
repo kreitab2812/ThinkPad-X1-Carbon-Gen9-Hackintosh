@@ -16,23 +16,7 @@
 		<array>
 			<dict>
 				<key>Comment</key>
-				<string>X1C9 source: SSDT-AWAC.aml</string>
-				<key>Enabled</key>
-				<true/>
-				<key>Path</key>
-				<string>SSDT-AWAC.aml</string>
-			</dict>
-			<dict>
-				<key>Comment</key>
-				<string>X1C9 source: SSDT-EC-USBX.aml</string>
-				<key>Enabled</key>
-				<true/>
-				<key>Path</key>
-				<string>SSDT-EC-USBX.aml</string>
-			</dict>
-			<dict>
-				<key>Comment</key>
-				<string>X1C9 source: SSDT-PLUG.aml</string>
+				<string>Dortania conditional Processor plugin-type; verify DSDT later</string>
 				<key>Enabled</key>
 				<true/>
 				<key>Path</key>
@@ -40,19 +24,35 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
-				<string>X1C9 source: SSDT-PNLF.aml</string>
+				<string>v2 laptop template, PCI0/PC00 EC guards; native namespace not verified</string>
 				<key>Enabled</key>
 				<true/>
 				<key>Path</key>
-				<string>SSDT-PNLF.aml</string>
+				<string>SSDT-EC-USBX.aml</string>
 			</dict>
 			<dict>
 				<key>Comment</key>
-				<string>X1C9 source: SSDT-RHUB.aml</string>
+				<string>Set STAS only if present</string>
 				<key>Enabled</key>
 				<true/>
 				<key>Path</key>
+				<string>SSDT-AWAC.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>v2 OFF: no native DSDT evidence; do not combine with USBToolBox</string>
+				<key>Enabled</key>
+				<false/>
+				<key>Path</key>
 				<string>SSDT-RHUB.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>v2 generic reference OFF; replaced by X1PNLF to avoid ancestor PNLF field</string>
+				<key>Enabled</key>
+				<false/>
+				<key>Path</key>
+				<string>SSDT-PNLF.aml</string>
 			</dict>
 			<dict>
 				<key>Comment</key>
@@ -64,11 +64,51 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
+				<string>Included for reference only; no evidence needed on Tiger Lake</string>
+				<key>Enabled</key>
+				<false/>
+				<key>Path</key>
+				<string>SSDT-PMC.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
 				<string>X1G9 TPD0 Darwin I2C resources; native address/IRQ; requires scoped rename</string>
 				<key>Enabled</key>
 				<true/>
 				<key>Path</key>
 				<string>SSDT-X1TPD.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>X1G9 BIOS 1.78 PC00.GFX0; absolute PNLF lookup, Darwin only</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-X1PNLF.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>X1G9 S3: native wake then native working status, Darwin only</string>
+				<key>Enabled</key>
+				<false/>
+				<key>Path</key>
+				<string>SSDT-X1S3WK.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>S0ixStandby Deep Idle trial</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-DEEPIDLE.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Expose native PEPD to Darwin; retain native DSM</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-X1LPS0.aml</string>
 			</dict>
 		</array>
 		<key>Delete</key>
@@ -101,6 +141,87 @@
 				<key>Replace</key>
 				<data>
 				WENSUwCgDpVPU1lTC9wHpFNCRkmgHpNUUERNAA==
+				</data>
+				<key>ReplaceMask</key>
+				<data>
+				</data>
+				<key>Skip</key>
+				<integer>0</integer>
+				<key>TableLength</key>
+				<integer>217415</integer>
+				<key>TableSignature</key>
+				<data>
+				RFNEVA==
+				</data>
+			</dict>
+			<dict>
+				<key>Base</key>
+				<string></string>
+				<key>BaseSkip</key>
+				<integer>0</integer>
+				<key>Comment</key>
+				<string>X1G9 BIOS 1.78: native root _WAK to XWAK; retain native return and add _SST working</string>
+				<key>Count</key>
+				<integer>1</integer>
+				<key>Enabled</key>
+				<false/>
+				<key>Find</key>
+				<data>
+				X1dBSwlEOFhIAQqrQURCRw1fV0E=
+				</data>
+				<key>Limit</key>
+				<integer>0</integer>
+				<key>Mask</key>
+				<data>
+				</data>
+				<key>OemTableId</key>
+				<data>
+				</data>
+				<key>Replace</key>
+				<data>
+				WFdBSwlEOFhIAQqrQURCRw1fV0E=
+				</data>
+				<key>ReplaceMask</key>
+				<data>
+				</data>
+				<key>Skip</key>
+				<integer>0</integer>
+				<key>TableLength</key>
+				<integer>217415</integer>
+				<key>TableSignature</key>
+				<data>
+				RFNEVA==
+				</data>
+			</dict>
+			<dict>
+				<key>Base</key>
+				<string></string>
+				<key>BaseSkip</key>
+				<integer>0</integer>
+				<key>Comment</key>
+				<string>X1G9 PEPD _STA to XSTA, exact native body</string>
+				<key>Count</key>
+				<integer>1</integer>
+				<key>Enabled</key>
+				<true/>
+				<key>Find</key>
+				<data>
+				FCdfU1RBAKAekZKVT1NZUwvfB5CSlU9TWVML3AeTUzBJ
+				RAGkCg+kAA==
+				</data>
+				<key>Limit</key>
+				<integer>0</integer>
+				<key>Mask</key>
+				<data>
+				</data>
+				<key>OemTableId</key>
+				<data>
+				SUNMICAgICA=
+				</data>
+				<key>Replace</key>
+				<data>
+				FCdYU1RBAKAekZKVT1NZUwvfB5CSlU9TWVML3AeTUzBJ
+				RAGkCg+kAA==
 				</data>
 				<key>ReplaceMask</key>
 				<data>
@@ -214,7 +335,7 @@
 				<key>BundlePath</key>
 				<string>Lilu.kext</string>
 				<key>Comment</key>
-				<string>Patch engine</string>
+				<string>V1.7.2 | Lilu.kext</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -222,7 +343,7 @@
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
-				<string>8.0.0</string>
+				<string></string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -246,47 +367,11 @@
 			</dict>
 			<dict>
 				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>AppleALC.kext</string>
-				<key>Comment</key>
-				<string>Disabled: X1C9 ALC287 is exposed through Intel SST/SoundWire, not verified HDA</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/AppleALC</string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
-				<key>MinKernel</key>
-				<string>24.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>SimpleHDA.kext</string>
-				<key>Comment</key>
-				<string>SimpleHDA 1.0.2 (AppleHDA stack for macOS Tahoe)</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/SimpleHDA</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string>25.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
 				<string>VirtualSMC.kext</string>
 				<key>Comment</key>
-				<string>SMC emulator</string>
+				<string>V1.3.8</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -294,7 +379,7 @@
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
-				<string>8.0.0</string>
+				<string></string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -320,49 +405,13 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>SMCProcessor.kext</string>
+				<string>ECEnabler.kext</string>
 				<key>Comment</key>
-				<string>SMCProcessor 1.3.8 CPU temperature sensors (VirtualSMC 1.3.8)</string>
+				<string>V1.0.6 | ECEnabler.kext</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
-				<string>Contents/MacOS/SMCProcessor</string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
-				<key>MinKernel</key>
-				<string>24.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>BrightnessKeys.kext</string>
-				<key>Comment</key>
-				<string>BrightnessKeys 1.0.3 (Fn brightness keys)</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/BrightnessKeys</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string></string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>ReYogaSMC.kext</string>
-				<key>Comment</key>
-				<string>ReYogaSMC 2.1.0 (ThinkPad/Lenovo EC &amp; hotkeys)</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/ReYogaSMC</string>
+				<string>Contents/MacOS/ECEnabler</string>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
@@ -376,13 +425,103 @@
 				<key>BundlePath</key>
 				<string>SMCBatteryManager.kext</string>
 				<key>Comment</key>
-				<string>SMCBatteryManager 1.3.8 battery status (VirtualSMC 1.3.8)</string>
+				<string>V1.3.8 | SMCBatteryManager.kext</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/SMCBatteryManager</string>
 				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>SMCProcessor.kext</string>
+				<key>Comment</key>
+				<string>V1.3.8 | SMCProcessor.kext</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/SMCProcessor</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>AppleALC.kext</string>
+				<key>Comment</key>
+				<string>V1.9.8 | ALC287 layout 11 candidate; Tahoe analog audio needs separate post-install work</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/AppleALC</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>AMFIAnchor.kext</string>
+				<key>Comment</key>
+				<string>AMFIAnchor</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/AMFIAnchor</string>
+				<key>MaxKernel</key>
 				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>20.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>AMFIAnchorInjector.kext</string>
+				<key>Comment</key>
+				<string>AMFIAnchorInjector</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string></string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>20.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>WhateverXe_Sequoia.kext</string>
+				<key>Comment</key>
+				<string>X1G9 custom 0.8.6 RGB8 PWM</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/WhateverXe</string>
+				<key>MaxKernel</key>
+				<string>24.99.99</string>
 				<key>MinKernel</key>
 				<string>24.0.0</string>
 				<key>PlistPath</key>
@@ -392,53 +531,17 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>ECEnabler.kext</string>
+				<string>WhateverXe.kext</string>
 				<key>Comment</key>
-				<string>ECEnabler 1.0.6 for &gt;8-bit EC battery fields</string>
+				<string>X1G9 custom 0.8.6 RGB8 PWM</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
-				<string>Contents/MacOS/ECEnabler</string>
+				<string>Contents/MacOS/WhateverXe</string>
 				<key>MaxKernel</key>
 				<string>25.99.99</string>
-				<key>MinKernel</key>
-				<string>24.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>Any</string>
-				<key>BundlePath</key>
-				<string>VoodooRMI.kext</string>
-				<key>Comment</key>
-				<string>Tahoe RMI trial</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/VoodooRMI</string>
 				<key>MinKernel</key>
 				<string>25.0.0</string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>Any</string>
-				<key>BundlePath</key>
-				<string>VoodooRMI.kext/Contents/PlugIns/VoodooInput.kext</string>
-				<key>Comment</key>
-				<string>Tahoe RMI trial</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/VoodooInput</string>
-				<key>MinKernel</key>
-				<string>25.0.0</string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -468,7 +571,7 @@
 				<key>Comment</key>
 				<string>V1.1.7 | Current VoodooInput 1.1.7; sole enabled copy</string>
 				<key>Enabled</key>
-				<false/>
+				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/VoodooInput</string>
 				<key>MaxKernel</key>
@@ -520,13 +623,13 @@
 				<key>BundlePath</key>
 				<string>VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Trackpad.kext</string>
 				<key>Comment</key>
-				<string>X1G9 PS2 Trackpad for Sequoia and Tahoe</string>
+				<string>V2.3.8 | Article: all four PS2 PlugIns on Sequoia; I2C-trackpad fallback available</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/VoodooPS2Trackpad</string>
 				<key>MaxKernel</key>
-				<string>25.99.99</string>
+				<string>24.99.99</string>
 				<key>MinKernel</key>
 				<string>24.0.0</string>
 				<key>PlistPath</key>
@@ -574,7 +677,7 @@
 				<key>BundlePath</key>
 				<string>VoodooI2C.kext/Contents/PlugIns/VoodooInput.kext</string>
 				<key>Comment</key>
-				<string>V1.1.6 | Disabled in RMI trial</string>
+				<string>V1.1.6 | Current 1.1.6 copy kept disabled; active copy is in VoodooPS2Controller</string>
 				<key>Enabled</key>
 				<false/>
 				<key>ExecutablePath</key>
@@ -608,29 +711,11 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>VoodooRMI.kext/Contents/PlugIns/RMII2C.kext</string>
-				<key>Comment</key>
-				<string>Tahoe RMI trial</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/RMII2C</string>
-				<key>MinKernel</key>
-				<string>25.0.0</string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>Any</string>
-				<key>BundlePath</key>
 				<string>VoodooI2CHID.kext</string>
 				<key>Comment</key>
 				<string>V1 | SYNA8008 06CB:CE58; v2.2 Recovery verified</string>
 				<key>Enabled</key>
-				<false/>
+				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/VoodooI2CHID</string>
 				<key>MaxKernel</key>
@@ -642,29 +727,11 @@
 			</dict>
 			<dict>
 				<key>Arch</key>
-				<string>x86_64</string>
+				<string>Any</string>
 				<key>BundlePath</key>
-				<string>USBToolBox.kext</string>
+				<string>XHCI-unsupported.kext</string>
 				<key>Comment</key>
-				<string>USBToolBox 1.2.0 (paired with UTBDefault)</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/USBToolBox</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string>15.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>UTBDefault.kext</string>
-				<key>Comment</key>
-				<string>UTBDefault 1.0 (from working X1C9 Tahoe EFI)</string>
+				<string>V0.9.2 | A0ED-only injector; not a USB port map</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -680,17 +747,17 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>AMFIAnchor.kext</string>
+				<string>itlwm.kext</string>
 				<key>Comment</key>
-				<string>AMFIAnchor</string>
+				<string>V2.3.0 | Requires HeliPort in installed macOS; not native Recovery Wi-Fi</string>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>ExecutablePath</key>
-				<string>Contents/MacOS/AMFIAnchor</string>
+				<string>Contents/MacOS/itlwm</string>
 				<key>MaxKernel</key>
-				<string>25.99.99</string>
+				<string></string>
 				<key>MinKernel</key>
-				<string>20.0.0</string>
+				<string></string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -698,35 +765,17 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>AMFIAnchorInjector.kext</string>
+				<string>BrightnessKeys.kext</string>
 				<key>Comment</key>
-				<string>AMFIAnchorInjector</string>
+				<string>V1.0.3 | 1.0.3 brightness keys; X1PNLF supplies the backlight device</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
+				<string>Contents/MacOS/BrightnessKeys</string>
+				<key>MaxKernel</key>
 				<string></string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
 				<key>MinKernel</key>
-				<string>20.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>WhateverXe.kext</string>
-				<key>Comment</key>
-				<string>X1G9 qqaoshi888 0.8.7, internal 4K eDP RGB8 clamp</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/WhateverXe</string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
-				<key>MinKernel</key>
-				<string>24.0.0</string>
+				<string></string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -736,7 +785,7 @@
 				<key>BundlePath</key>
 				<string>NVMeFix.kext</string>
 				<key>Comment</key>
-				<string>NVMeFix 1.1.3 (APST for Kingston OM8PDP3)</string>
+				<string>V1.1.3 | 1.1.3 optional; OFF until SN770 power/IO evidence; profile supplied</string>
 				<key>Enabled</key>
 				<false/>
 				<key>ExecutablePath</key>
@@ -750,11 +799,83 @@
 			</dict>
 			<dict>
 				<key>Arch</key>
-				<string>x86_64</string>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>AirportItlwm_Sequoia.kext</string>
+				<key>Comment</key>
+				<string>V2.4.0 | Sequoia native Wi-Fi | laobamac alpha 7204c69 RELEASE | separate ABI</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/AirportItlwm</string>
+				<key>MaxKernel</key>
+				<string>24.99.99</string>
+				<key>MinKernel</key>
+				<string>24.2.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>AirportItlwm.kext</string>
+				<key>Comment</key>
+				<string>V2.4.1 | ThinkBook donor 2.4.1 Tahoe; v2.2 Recovery WiFi verified</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/AirportItlwm</string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>25.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>USBToolBox.kext</string>
+				<key>Comment</key>
+				<string>V1.2.0 | 1.2.0 required by user UTBMap; v2.2 verified USB input</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/USBToolBox</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>UTBMap.kext</string>
+				<key>Comment</key>
+				<string>V1.1 | User X1G9 Windows USB map; TXHC and XHCI</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string></string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
 				<key>BundlePath</key>
 				<string>IntelBluetoothFirmware.kext</string>
 				<key>Comment</key>
-				<string>IntelBluetoothFirmware 2.5.2 (Tahoe SDK build)</string>
+				<string>V2.5.3 | AX201 Bluetooth; configure with internal USB map and NVRAM | R2 Sequoia/Tahoe</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -762,57 +883,39 @@
 				<key>MaxKernel</key>
 				<string>25.99.99</string>
 				<key>MinKernel</key>
-				<string>22.0.0</string>
+				<string>24.0.0</string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
 			<dict>
 				<key>Arch</key>
-				<string>x86_64</string>
+				<string>Any</string>
 				<key>BundlePath</key>
 				<string>IntelBTPatcher.kext</string>
 				<key>Comment</key>
-				<string>Disabled: replaced by BTLEAdvFixup.kext (never enable both)</string>
+				<string>V2.5.3 | AX201 Bluetooth; configure with internal USB map and NVRAM | R2 Sequoia/Tahoe</string>
 				<key>Enabled</key>
-				<false/>
+				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/IntelBTPatcher</string>
 				<key>MaxKernel</key>
 				<string>25.99.99</string>
 				<key>MinKernel</key>
-				<string>22.0.0</string>
+				<string>24.0.0</string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
 			<dict>
 				<key>Arch</key>
-				<string>x86_64</string>
+				<string>Any</string>
 				<key>BundlePath</key>
-				<string>BlueToolFixup.kext</string>
+				<string>BlueToolFixup_Sequoia.kext</string>
 				<key>Comment</key>
-				<string>BlueToolFixup 2.7.2</string>
+				<string>V2.7.3 | Article BlueToolFixup 2.7.3 from supplied sample; Sequoia only</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/BlueToolFixup</string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
-				<key>MinKernel</key>
-				<string>21.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>BTLEAdvFixup_Sequoia.kext</string>
-				<key>Comment</key>
-				<string>Sequoia release</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/BTLEAdvFixup</string>
 				<key>MaxKernel</key>
 				<string>24.99.99</string>
 				<key>MinKernel</key>
@@ -822,15 +925,15 @@
 			</dict>
 			<dict>
 				<key>Arch</key>
-				<string>x86_64</string>
+				<string>Any</string>
 				<key>BundlePath</key>
-				<string>BTLEAdvFixup.kext</string>
+				<string>BlueToolFixup.kext</string>
 				<key>Comment</key>
-				<string>BTLEAdvFixup 0.9.8 (Tahoe; must load after BlueToolFixup)</string>
+				<string>V2.7.2 | R2 BlueToolFixup 2.7.2 retained for Tahoe</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
-				<string>Contents/MacOS/BTLEAdvFixup</string>
+				<string>Contents/MacOS/BlueToolFixup</string>
 				<key>MaxKernel</key>
 				<string>25.99.99</string>
 				<key>MinKernel</key>
@@ -842,31 +945,13 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>BundlePath</key>
-				<string>ForbiddenItlwm_Sequoia.kext</string>
+				<string>SimpleHDA.kext</string>
 				<key>Comment</key>
-				<string>Sequoia release</string>
+				<string>V1.0.0 | Current SimpleHDA 1.0.0; preserve last position after AppleALC and input kexts</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
-				<string>Contents/MacOS/ForbiddenItlwm</string>
-				<key>MaxKernel</key>
-				<string>24.99.99</string>
-				<key>MinKernel</key>
-				<string>24.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>ForbiddenItlwm.kext</string>
-				<key>Comment</key>
-				<string>ForbiddenItlwm 0.7.0-alpha.4 (Tahoe AWDL/AirDrop + 802.1X fixes)</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/ForbiddenItlwm</string>
+				<string>Contents/MacOS/SimpleHDA</string>
 				<key>MaxKernel</key>
 				<string>25.99.99</string>
 				<key>MinKernel</key>
@@ -885,6 +970,24 @@
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/TGLDmic</string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>24.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>S0ixStandby.kext</string>
+				<key>Comment</key>
+				<string>S0ixStandby 0.5.4</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/S0ixStandby</string>
 				<key>MaxKernel</key>
 				<string>25.99.99</string>
 				<key>MinKernel</key>
@@ -998,13 +1101,13 @@
 			<key>LauncherPath</key>
 			<string>Default</string>
 			<key>PickerAttributes</key>
-			<integer>145</integer>
+			<integer>17</integer>
 			<key>PickerAudioAssist</key>
 			<false/>
 			<key>PickerMode</key>
-			<string>External</string>
+			<string>Builtin</string>
 			<key>PickerVariant</key>
-			<string>Acidanthera\GoldenGate</string>
+			<string>Auto</string>
 			<key>PollAppleHotKeys</key>
 			<false/>
 			<key>ShowPicker</key>
@@ -1143,7 +1246,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>-allow3d -disablegfxfirmware -igfxdvmt dc6config=0 -vi2c-force-polling revpatch=sbvmm keepsyms=1 -tgldmic alcid=13 alcverbs=1 -wex-tgl-edp-keep -wex-edp-fix-training -btleadv -wex-edp-wake-cycle itlawdlsched=1 -btleadvnodupfilter -wex-edp-optional-rate</string>
+				<string>-allow3d -disablegfxfirmware -igfxdvmt dc6config=0 -ibtcompatbeta -vi2c-force-polling revpatch=sbvmm keepsyms=1 -tgldmic alcid=13 alcverbs=1 -s0ixdbg -wex-tgl-edp-keep -wex-x1-queue-trial -wex-x1-recovery-restore -wex-x1-retire</string>
 				<key>csr-active-config</key>
 				<data>
 				AwgAAA==
@@ -1163,7 +1266,7 @@
 				<string>boot-args</string>
 				<string>csr-active-config</string>
 				<string>prev-lang:kbd</string>
-				<string>bluetoothExternalDongleFailed</string>
+				<string>bluetoothInternalControllerFailed</string>
 				<string>bluetoothInternalControllerInfo</string>
 			</array>
 		</dict>
@@ -1185,13 +1288,14 @@
 			<key>AdviseFeatures</key>
 			<false/>
 			<key>MLB</key>
-			<string></string>
+			<string>C02101700J9P8PG1H</string>
 			<key>MaxBIOSVersion</key>
 			<false/>
 			<key>ProcessorType</key>
 			<integer>0</integer>
 			<key>ROM</key>
 			<data>
+			Ak2pm3aP
 			</data>
 			<key>SpoofVendor</key>
 			<true/>
@@ -1200,9 +1304,9 @@
 			<key>SystemProductName</key>
 			<string>MacBookPro16,2</string>
 			<key>SystemSerialNumber</key>
-			<string></string>
+			<string>C02F2RZ6ML7H</string>
 			<key>SystemUUID</key>
-			<string></string>
+			<string>849238D0-0433-4250-BFEA-122BF43A99F8</string>
 		</dict>
 		<key>UpdateDataHub</key>
 		<true/>
@@ -1332,20 +1436,6 @@
 				<key>Path</key>
 				<string>ResetNvramEntry.efi</string>
 			</dict>
-			<dict>
-				<key>Arguments</key>
-				<string></string>
-				<key>Comment</key>
-				<string>Graphical boot picker (OpenCanopy)</string>
-				<key>Enabled</key>
-				<true/>
-				<key>HideVerbose</key>
-				<true/>
-				<key>LoadEarly</key>
-				<false/>
-				<key>Path</key>
-				<string>OpenCanopy.efi</string>
-			</dict>
 		</array>
 		<key>Input</key>
 		<dict>
@@ -1465,7 +1555,7 @@
 			<key>IgnoreInvalidFlexRatio</key>
 			<false/>
 			<key>ReleaseUsbOwnership</key>
-			<true/>
+			<false/>
 			<key>ReloadOptionRoms</key>
 			<false/>
 			<key>RequestBootVarRouting</key>
